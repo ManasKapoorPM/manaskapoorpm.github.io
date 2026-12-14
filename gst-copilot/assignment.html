@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GST Copilot — Assignment</title><style>body{font:17px system-ui;background:#f2f6f7;color:#14243b;max-width:1000px;margin:40px auto;padding:20px}a{color:#087e80}section{background:white;border-radius:12px;padding:32px;margin:24px 0;box-shadow:0 2px 10px #0001}pre{white-space:pre-wrap;font:inherit;line-height:1.6}h1{font-size:36px}</style><h1>GST Copilot — Product Management Assignment</h1><p>Manas Kapoor · Associate Product Manager – GST & Compliance</p><p><a href="./index.html">Launch working prototype</a> · <a href="https://github.com/ManasKapoorPM/manaskapoorpm.github.io/blob/main/gst-copilot/README.md">Read reflection</a> · <a href="https://github.com/ManasKapoorPM/manaskapoorpm.github.io/tree/main/gst-copilot">Source code</a></p><p>Six-slide presentation (web text edition). Synthetic data; real-user testing and live AI integration pending.</p><section><h2>Slide 1</h2><pre>GST COPILOT  /  DISCOVER
+Make invoice reconciliation less manual
+Hypothesis: accountants lose time investigating mismatches between purchase records and GSTR-2B.
+MANAS KAPOOR  •  APM / GST &amp; COMPLIANCE  •  CONCEPT MVP
+01 / 06
+Who &amp; why
+Primary: SME accountant
+Secondary: CA / tax reviewer
+JTBD: identify exceptions and gather evidence before filing, without guessing ITC eligibility.
+Discover the problem
+Interview 3 accountants + 2 CAs. Observe a recent reconciliation using redacted data. Ask where time is lost, what errors recur, and what tools are used.
+Prioritise &amp; validate
+Rank pain by frequency × severity × feasibility. Baseline time and error rate on 10 invoices. Proceed only if exception triage is a repeated pain. Research pending.</pre></section><section><h2>Slide 2</h2><pre>GST COPILOT  /  AI DISCOVERY
+Turn evidence into a testable workflow
+Hour 0–1 | ChatGPT for synthesis; human review for tax accuracy. Personas remain hypotheses until interviews.
+MANAS KAPOOR  •  APM / GST &amp; COMPLIANCE  •  CONCEPT MVP
+02 / 06
+Prompt 01 · Persona / JTBD
+“Act as a product researcher. Given anonymised interview notes, identify recurring jobs, pain points and evidence. Separate observations from assumptions. Do not invent quotes or user counts.”
+Output: persona, JTBD, ranked pains.
+Prompt 02 · UX flow
+“Design a five-step reconciliation flow for an SME accountant. Include missing invoices, tax mismatches, duplicate keys and empty files. Require human review. Never infer ITC eligibility.”
+Output: upload → compare → inspect → review → export.</pre></section><section><h2>Slide 3</h2><pre>GST COPILOT  /  AI BUILD
+Prototype with a deterministic core
+Hour 1–3 | ChatGPT generates HTML/JS and test cases; browser demo uses no external services.
+MANAS KAPOOR  •  APM / GST &amp; COMPLIANCE  •  CONCEPT MVP
+03 / 06
+Prompt 03 · Working code
+“Build a single-file browser demo. Parse two CSVs (gstin, invoice, tax), match normalized keys, reject duplicates, flag missing and unequal tax, show evidence and export event logs. Use synthetic data.”
+Output: functional local prototype.
+Prompt 04 · Safe explanations
+“Explain only the supplied mismatch and source amounts. Suggest a verification step. Do not determine eligibility or filing treatment. Return evidence, explanation and next action.”
+MVP: templates. Next: server-side LLM with schema validation, redaction and CA-approved evaluation.</pre></section><section><h2>Slide 4</h2><pre>GST COPILOT  /  PROTOTYPE
+A working reconciliation workspace
+Synthetic sample | Open GST_Copilot_Demo.html in a browser; no installation or login required.
+MANAS KAPOOR  •  APM / GST &amp; COMPLIANCE  •  CONCEPT MVP
+04 / 06
+GST Copilot   /   Review purchase invoices
+4
+Invoices
+3
+Exceptions
+₹1,100
+Register tax gap
+0 / 3
+Reviewed
+INVOICE                 REGISTER TAX             2B TAX                  STATUS
+INV-101                       ₹1,800                       ₹1,800                 Matched
+INV-102                       ₹900                          —                          Missing in 2B
+INV-103                       ₹1,200                       ₹1,000                 Tax mismatch
+INV-104                       —                              ₹450                     Only in 2B
+Inspect → evidence + suggested verification → mark reviewed → export log</pre></section><section><h2>Slide 5</h2><pre>GST COPILOT  /  MEASURE
+Measure speed, accuracy and trust
+Proposed OKRs for a four-week pilot. Targets are hypotheses, not achieved results.
+MANAS KAPOOR  •  APM / GST &amp; COMPLIANCE  •  CONCEPT MVP
+05 / 06
+Objective · Faster safe review
+KR1: reduce median review time by 50% vs manual baseline.
+KR2: ≥95% exception recall on CA-labelled test cases.
+KR3: ≥80% helpful explanations among rated sessions.
+Guardrail: zero unsupported eligibility claims in audited outputs.
+Pilot dashboard · target view
+Median review time
+−50%
+Exception recall
+≥95%
+Helpful rating
+≥80%
+Unsupported claims
+0</pre></section><section><h2>Slide 6</h2><pre>GST COPILOT  /  ROLLOUT
+Validate with real users before scaling
+Hour 3–4: moderated prototype tests if users are available; otherwise schedule them before pilot.
+MANAS KAPOOR  •  APM / GST &amp; COMPLIANCE  •  CONCEPT MVP
+06 / 06
+01 · Test / week 1
+5 users: reconcile 10 redacted invoices, think aloud, compare with manual workflow. Capture time, missed exceptions and trust. PM + CA review failures. No interviews completed yet.
+02 · Pilot / weeks 2–3
+Opt-in cohort; read-only data. Engineer adds secure backend + event tracking. A/B by account: evidence-only vs evidence + AI explanation. Primary: median review time; guardrail: accuracy.
+03 · Iterate / week 4+
+AI clusters redacted feedback and drafts copy variants. PM approves hypotheses; CA checks outputs. Predefine sample size and test window. Roll back on safety breach; expand only after gates pass.</pre></section></html>
